@@ -7,6 +7,7 @@ import 'package:webrtc_interface/webrtc_interface.dart';
 
 import 'media_stream_track_impl.dart';
 import 'rtc_rtp_parameters_impl.dart';
+import 'utils.dart';
 
 class RTCRtpReceiverWeb extends RTCRtpReceiver {
   RTCRtpReceiverWeb(this._jsRtpReceiver);
@@ -47,8 +48,10 @@ class RTCRtpReceiverWeb extends RTCRtpReceiver {
   @override
   MediaStreamTrack get track => MediaStreamTrackWeb(_jsRtpReceiver.track);
 
+  static final _idKey = '__flutterWebRTCReceiverId'.toJS;
+
   @override
-  String get receiverId => '${_jsRtpReceiver.hashCode}';
+  String get receiverId => idKeptOn(_jsRtpReceiver, _idKey);
 
   web.RTCRtpReceiver get jsRtpReceiver => _jsRtpReceiver;
 }

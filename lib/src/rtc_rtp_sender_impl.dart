@@ -10,6 +10,7 @@ import 'media_stream_impl.dart';
 import 'media_stream_track_impl.dart';
 import 'rtc_dtmf_sender_impl.dart';
 import 'rtc_rtp_parameters_impl.dart';
+import 'utils.dart';
 
 class RTCRtpSenderWeb extends RTCRtpSender {
   RTCRtpSenderWeb(this._jsRtpSender, this._ownsTrack);
@@ -111,8 +112,10 @@ class RTCRtpSenderWeb extends RTCRtpSender {
     return null;
   }
 
+  static final _idKey = '__flutterWebRTCSenderId'.toJS;
+
   @override
-  String get senderId => '${_jsRtpSender.hashCode}';
+  String get senderId => idKeptOn(_jsRtpSender, _idKey);
 
   @override
   bool get ownsTrack => _ownsTrack;
